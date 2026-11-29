@@ -180,6 +180,9 @@ button:disabled{opacity:.6;cursor:default}#ov{overflow:auto;touch-action:pan-y;-
 #cutb{position:absolute;left:50%;bottom:6%;transform:translateX(-50%)}
 #qtr{position:absolute;left:12px;top:96px;display:none;font-size:7px;line-height:1.9;background:rgba(0,0,0,.5);border:2px solid var(--ink);border-radius:6px;padding:4px 6px;pointer-events:none;z-index:2;color:#fff}
 #qtr i{display:inline-block;width:8px;height:8px;margin-right:5px;vertical-align:-1px}
+.shopcard.myth{border-color:#9b4dff;box-shadow:0 0 10px 2px rgba(155,77,255,.7)}
+.shopcard.myth.cur{background:rgba(155,77,255,.14)}
+.shopcard.myth.maxed{box-shadow:0 0 10px 2px rgba(155,77,255,.7),0 0 0 2px #ffd95a inset}
 </style>
 </head>
 <body>
@@ -203,7 +206,7 @@ button:disabled{opacity:.6;cursor:default}#ov{overflow:auto;touch-action:pan-y;-
       <button id="spbtn"><b>🎡</b>Spin</button><button id="howbtn"><b>❓</b>Help</button><button id="frbtn"><b>🤝</b>Friends</button><button id="rcbtn"><b>🏁</b>Race</button><button id="nwbtn"><b>📰</b>News</button><button id="setbtn"><b>⚙️</b>Settings</button>
     </div>
     <div id="menuw" style="margin-top:14px;display:none"><button id="menu">Main menu</button></div>
-    <p id="ver" style="font-size:8px;opacity:.7;margin:14px 0 0">v4.12.3</p>
+    <p id="ver" style="font-size:8px;opacity:.7;margin:14px 0 0">v4.13.3</p>
   </div><div class="box" id="gar" style="display:none"></div><div class="box" id="set" style="display:none"></div><div class="box" id="mis" style="display:none"></div><div class="box" id="how" style="display:none"></div><div class="box" id="stp" style="display:none"></div><div class="box" id="spn" style="display:none"></div><div class="box" id="lb" style="display:none"></div><div class="box" id="rcp" style="display:none"></div><div class="box" id="frp" style="display:none"></div><div class="box" id="chp" style="display:none"></div><div class="box" id="nwp" style="display:none"></div><div class="box" id="wel" style="display:none"></div></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -376,7 +379,8 @@ function makeCar(color,ty){return ty?makeVar(color,ty):makeBase(color);}
 function makeOil(){return new THREE.Mesh(new THREE.BoxGeometry(2,0.05,3.4),new THREE.MeshBasicMaterial({color:0x14171c}));}
 function makeBlock(){var g=new THREE.Group();box(g,2.1,0.9,0.5,0,0.65,0,0xeeeeee);[-0.7,0,0.7].forEach(function(x){box(g,0.5,0.92,0.52,x,0.65,0,0xe0452f);});box(g,0.15,0.4,0.15,-0.9,0.2,0,0x333a44);box(g,0.15,0.4,0.15,0.9,0.2,0,0x333a44);return g;}
 function makePickup(t){var m=new THREE.Mesh(new THREE.BoxGeometry(0.9,0.9,0.9),new THREE.MeshBasicMaterial({color:PU[t]}));m.userData={t:t};return m;}
-var CARS=[['Red Racer',0xd9342b,0,'Balanced',{acc:0.035,top:85}],['Taxi',0xf2b632,60,'Coins worth 1.5x',{coin:1.5,acc:0.031,top:82}],['Police',0x2f6fdb,100,'Starts with a shield',{shield:1,acc:0.034,top:86}],['Mint',0x2fb37a,140,'Quick lane changes',{agi:17,acc:0.036,top:85}],['Ghost',0xeeeeee,220,'Slimmer, harder to hit',{nar:0.3,acc:0.034,top:86}],['Sport',0xff6a1a,300,'Fastest lane changes',{agi:22,acc:0.042,top:92},1],['Monster',0x7a4fc7,400,'Starts with a shield, wider',{shield:1,nar:-0.25,acc:0.036,top:88},2],['Bus',0xf29e1f,500,'Coins worth 2x, wide body',{coin:2,nar:-0.35,acc:0.035,top:87},3],['Abbas Rickshaw',0xf2c200,15000,'Limited item: fastest speed gain, wheelie on nitro',{acc:0.05,top:95,lim:1},4],['Alto',0x16161d,0,'Mythical: fire a black beam that wipes 7 cars in your lane',{acc:0.04,top:90,myth:1,beam:1}]];
+var CARS=[['Red Racer',0xd9342b,0,'Balanced',{acc:0.035,top:85}],['Taxi',0xf2b632,60,'Coins worth 1.5x',{coin:1.5,acc:0.031,top:82}],['Police',0x2f6fdb,100,'Starts with a shield',{shield:1,acc:0.034,top:86}],['Mint',0x2fb37a,140,'Quick lane changes',{agi:17,acc:0.036,top:85}],['Ghost',0xeeeeee,220,'Slimmer, harder to hit',{nar:0.3,acc:0.034,top:86}],['Sport',0xff6a1a,300,'Fastest lane changes',{agi:22,acc:0.042,top:92},1],['Monster',0x7a4fc7,400,'Starts with a shield, wider',{shield:1,nar:-0.25,acc:0.036,top:88},2],['Bus',0xf29e1f,500,'Coins worth 2x, wide body',{coin:2,nar:-0.35,acc:0.035,top:87},3],['Abbas Rickshaw',0xf2c200,15000,'Limited item: fastest speed gain, wheelie on nitro',{acc:0.05,top:95,lim:1},4],['Alto',0x16161d,0,'Mythical: fire a black beam that wipes 7 cars in your lane',{agi:22,acc:0.05,top:95,myth:1,beam:1}]];
+var NEONC=[['Cyan',0x39e6ff,0],['Pink',0xff2a9a,40],['Green',0x35ff7a,40],['Purple',0x9b4dff,40],['Gold',0xffd95a,40],['Red',0xff3b3b,40],['White',0xffffff,40],['Rainbow',-1,400]];
 var UPK=['s','a','m','n','h','v','g'];
 var plateCache={};
 var save={bank:0,own:[0],sel:0};
@@ -386,7 +390,18 @@ save.own=save.own.filter(function(i){return i<CARS.length&&(i!==9||save.alto);})
 function persist(){try{localStorage.setItem('pixhwy-save',JSON.stringify(save));}catch(e){}if(typeof cloudMark==='function'&&typeof cloud!=='undefined'&&cloud)cloudMark();}
 var player=new THREE.Group(),model=null;scene.add(player);
 var S={};
-function setCar(){var st=CARS[save.sel][4];S={coin:(st.coin||1)+0.1*up().v,shield:st.shield||0,agi:(st.agi||11)+2*up().a,nar:st.nar||0,acc:st.acc||0.035,top:st.top||85};if(model)player.remove(model);model=makeCar((save.paint&&save.paint[save.sel])||CARS[save.sel][1],CARS[save.sel][5]);addCust(model,CARS[save.sel][5]);markCast(model);player.add(model);}
+/*PURPLEEDGE*/
+function purpleEdge(g){
+  g.traverse(function(o){
+    if(!o.isMesh||!o.geometry||o.geometry.type!=='BoxGeometry'||(o.material&&o.material.transparent))return;
+    var e=new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry),new THREE.LineBasicMaterial({color:0x9b4dff}));
+    var h=new THREE.Mesh(o.geometry,new THREE.MeshBasicMaterial({color:0x7a2cff,transparent:true,opacity:0.3,side:THREE.BackSide,depthWrite:false}));
+    h.scale.set(1.1,1.1,1.1);
+    o.add(e);o.add(h);
+  });
+}
+/*ENDPURPLEEDGE*/
+function setCar(){var st=CARS[save.sel][4];S={coin:(st.coin||1)+0.1*up().v,shield:st.shield||0,agi:(st.agi||11)+2*up().a,nar:st.nar||0,acc:st.acc||0.035,top:st.top||85};if(model)player.remove(model);model=makeCar((save.paint&&save.paint[save.sel])||CARS[save.sel][1],CARS[save.sel][5]);addCust(model,CARS[save.sel][5]);markCast(model);if(st.myth)purpleEdge(model);player.add(model);}
 setCar();
 var shieldM=new THREE.Mesh(new THREE.BoxGeometry(2.4,1.9,4),new THREE.MeshBasicMaterial({color:0x66e0ff,transparent:true,opacity:0.35}));
 shieldM.position.y=0.9;shieldM.visible=false;player.add(shieldM);
@@ -441,6 +456,36 @@ if(save.dnotif&&typeof Notification!=='undefined'&&Notification.permission==='gr
 }
 
 var nmSlow=0,nmLast=0,chal=null,runChal=null;
+/*PICKLANE*/
+function pickLane(safe,pref){
+  var ok=safe.filter(function(l){
+    return !traffic.some(function(c){var u=c.userData||{};return c.position.z<-45&&Math.abs((u.bx!==undefined?u.bx:c.position.x)-LANES[l])<(u.hw||1)+0.9;});
+  });
+  var a=ok.length?ok:safe;
+  return (pref!==undefined&&ok.indexOf(pref)>=0)?pref:a[Math.floor(Math.random()*a.length)];
+}
+/*ENDPICKLANE*/
+/*COSMETICS*/
+var neonRB=null;
+(function(){if(save.trOwn||save.tr!==undefined){var P=[0,60,60,60,60,60,500],r=0;(save.trOwn||[]).forEach(function(i){r+=P[i]||0;});save.bank=(save.bank||0)+r;delete save.tr;delete save.trOwn;}})();
+function buyNeon(i){var c=NEONC[i];if(!c)return false;save.ncOwn=save.ncOwn||[0];if(save.ncOwn.indexOf(i)<0){if(save.bank<c[2])return false;save.bank-=c[2];save.ncOwn.push(i);}save.nc=i;persist();return true;}
+function cosSw(c){return c<0?'linear-gradient(90deg,#ff2a9a,#ffd95a,#35ff7a,#39e6ff,#9b4dff)':'#'+('000000'+c.toString(16)).slice(-6);}
+function cosUi(){
+  var h='',nOn=save.cu&&save.cu.n!==undefined,own=save.ncOwn||[0];
+  if(nOn){
+    h+='<p>Neon color</p><div class="row" style="flex-wrap:wrap;justify-content:center">';
+    NEONC.forEach(function(c,i){var o=own.indexOf(i)>=0;h+='<button data-nc="'+i+'" aria-label="'+c[0]+' neon" title="'+c[0]+(o?'':' '+c[2]+' coins')+'" style="background:'+cosSw(c[1])+';width:30px;height:30px;padding:0;'+((save.nc||0)===i?'box-shadow:0 0 0 3px #fff;':'')+(o?'':'opacity:.55')+'"></button>';});
+    h+='</div><p style="font-size:8px;opacity:.75;margin:4px 0 0">New colors cost <i class="coin"></i> 40 each, Rainbow <i class="coin"></i> 400. Neon must be On.</p>';
+  }
+  return h;
+}
+function cosTick(dt){
+  if(save.nc===7&&save.cu&&save.cu.n&&model){
+    if(!neonRB)model.traverse(function(o){if(o.userData&&o.userData.rb)neonRB=o;});
+    if(neonRB)neonRB.material.color.setHSL((Date.now()/1800)%1,1,0.55);
+  }
+}
+/*ENDCOSMETICS*/
 var beamCD=8,beamV=null,beamKill=[],beamShown=-1,runQ=[0,0,0],qKey='',ALTO_COST=10000;
 var QN=[['Tilo',10],['Udaip Lays',10],['Ganeson orbs',5]];
 function qs(){if(!Array.isArray(save.q))save.q=[0,0,0];return save.q;}
@@ -460,7 +505,7 @@ function questGet(i){
 }
 function questCard(){
   if(save.alto)return '';
-  var q=qs(),h='<div class="shopcard"><b class="ribbon price">MYTHICAL</b><div class="row"><span>Alto quest<br><small>Collect Tilo bottles, Udaip Lays packets and Ganeson orbs while you drive. They appear at random.</small></span></div>';
+  var q=qs(),h='<div class="shopcard myth"><b class="ribbon price">MYTHICAL</b><div class="row"><span>Alto quest<br><small>Collect Tilo bottles, Udaip Lays packets and Ganeson orbs while you drive. They appear at random.</small></span></div>';
   QN.forEach(function(n,i){h+='<div class="row"><span>'+n[0]+'</span><span>'+Math.min(q[i],n[1])+' / '+n[1]+'</span></div>';});
   h+='<div class="row"><span>Craft cost</span><span><i class="coin"></i> '+kmb(ALTO_COST)+'</span></div>';
   return h+(questDone()?'<button id="craftbtn">Craft Alto</button>':'')+'</div>';
@@ -576,7 +621,7 @@ function questUi(){
   el.innerHTML=h;el.style.display='block';
 }
 function beamTick(dt){
-  questUi();
+  questUi();cosTick(dt);
   if(state==='play'&&beamCD>0&&!tutH())beamCD-=dt;
   for(var i=beamKill.length-1;i>=0;i--){var k=beamKill[i];k.t+=dt;var sc=Math.max(0.001,1-k.t/0.3);k.m.scale.set(sc,sc,sc);if(k.t>=0.3){scene.remove(k.m);beamKill.splice(i,1);}}
   if(beamV&&beamV.visible){var bt=beamV.userData.t+=dt;beamV.position.x=player.position.x;var f=1+bt*1.2;beamV.scale.set(f,f,1);beamV.children[0].material.opacity=0.35*Math.max(0,1-bt/0.5);beamV.children[1].material.opacity=0.9*Math.max(0,1-bt/0.5);if(bt>=0.5)beamV.visible=false;}
@@ -797,7 +842,7 @@ function addCust(g,ty){
   if(cu.w)[[-1,-1.1],[1,-1.1],[-1,1.1],[1,1.1]].forEach(function(w){box(g,0.08,0.38,0.38,w[0]*1.13,0.3,w[1],0xffd23a);});
   if(cu.s)box(g,0.3,0.03,3.3,0,top+0.02,0,0xffffff);
   if(cu.sp){box(g,1.7,0.1,0.45,0,top+0.4,1.5,0x15171c);box(g,0.1,0.35,0.1,-0.6,top+0.2,1.5,0x15171c);box(g,0.1,0.35,0.1,0.6,top+0.2,1.5,0x15171c);}
-  if(cu.n){var nm=box(g,2.1,0.04,3.7,0,0.17,0,0x39e6ff);nm.material=new THREE.MeshBasicMaterial({color:0x39e6ff,transparent:true,opacity:0.55,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});nm.renderOrder=2;}
+  if(cu.n){neonRB=null;var nco=NEONC[save.nc||0]||NEONC[0],ncc=nco[1]<0?0xff2a9a:nco[1],nm=box(g,2.1,0.04,3.7,0,0.17,0,ncc);if(nco[1]<0)nm.userData.rb=1;nm.material=new THREE.MeshBasicMaterial({color:ncc,transparent:true,opacity:0.55,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});nm.renderOrder=2;}
 }
 delete save.ghost;delete save.gbest;
 (function(){
@@ -911,7 +956,7 @@ function postDaily(m){
   var prev=save.day.top;save.day.top=m;persist();
   apiR('daily/'+dy+'/'+pid0(),'PUT',{n:save.pname,d:m}).catch(function(){save.day.top=prev;persist();});
 }
-var VER='4.12.3',EMO=['👍','😂','😮'],race={on:false,dead:false,om:{},rm:0,e:0,et:0,opt:{mode:'last',goal:1000,pu:1,tr:1,eq:0,sp:0}};
+var VER='4.13.3',EMO=['👍','😂','😮'],race={on:false,dead:false,om:{},rm:0,e:0,et:0,opt:{mode:'last',goal:1000,pu:1,tr:1,eq:0,sp:0}};
 var oppMs=[0x66ccff,0x66ff99,0xffaa55].map(function(c){var m=makeBase(c);m.traverse(function(o){if(o.material){o.material=o.material.clone();o.material.transparent=true;o.material.opacity=0.45;}});m.visible=false;scene.add(m);return m;});
 function mkRng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function rowPos(k){
@@ -1275,7 +1320,13 @@ $('chp').addEventListener('click',function(e){
   if(b.dataset.q!==undefined)sendChat(QP[+b.dataset.q]);
 });
 $('chp').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='chi'){e.preventDefault();sendChat($('chi').value);}});
-var NEWSV='4.12.3',NEWS=[
+var NEWSV='4.13.3',NEWS=[
+{v:'4.13.3',t:['Alto now has a glowing purple outline on the car itself while you drive.']},
+{v:'4.13.2',t:['Trails have been removed. Any coins you spent on trails have been refunded. Neon colors stay.']},
+{v:'4.13.1',t:['Alto now has a glowing purple border in the Garage, and so does its quest card.']},
+{v:'4.13.0',t:['Style update in the Garage Parts tab: pick your Neon color (Pink, Green, Purple, Gold, Red, White or animated Rainbow).']},
+{v:'4.12.6',t:['Orbs and Alto quest items now spawn in a lane that is free of cars, so they are much safer to collect. Coins are unchanged.']},
+{v:'4.12.5',t:['Alto is faster: it now matches the Abbas Rickshaw for top speed and speed gain, and it changes lanes as quickly as the Sport.']},
 {v:'4.12.3',t:['Alto now shows its true rarity, Mythical, in the Garage instead of Common.']},
 {v:'4.12.2',t:['Crafting Alto now costs 10,000 coins on top of the quest items. The cost is shown on the quest card in the Garage and is only paid when Alto is revealed.']},
 {v:'4.12.1',t:['Alto quest tracker: a small counter on the left of the screen shows your Tilo, Lays and Orb progress while you drive, with a plus number for what you picked up this run. It disappears once you have everything.']},
@@ -1684,12 +1735,13 @@ function showGarage(on){
       var tr=tier(i);
       var sb=c[4],bv=[Math.min(1,((sb.agi||11)-9)/14),Math.min(1,((sb.coin||1)-0.5)/1.5),Math.min(1,(sb.shield?0.6:0.2)+((sb.nar||0)>0?0.3:0)),Math.min(1,((sb.acc||0.035)-0.026)/0.018)],bars='';
       ['H','C','D','S'].forEach(function(L,j){bars+='<small>'+L+'</small><i class="bar" style="width:34px;margin:0 6px 0 2px;display:inline-block;vertical-align:middle"><b style="width:'+Math.round(bv[j]*100)+'%"></b></i>';});
-      h+='<div class="shopcard'+(cur?' cur':'')+(maxed?' maxed':'')+'">'+ribbon+'<div class="row"><span><i class="sw" style="background:#'+('000000'+c[1].toString(16)).slice(-6)+'"></i>'+c[0]+' <small style="color:'+tr[1]+'">'+tr[0]+'</small><br><small>'+c[3]+(c[4].lim&&save.own.indexOf(i)<0?' · '+rickLeft():'')+'</small><br>'+bars+'</span><button data-i="'+i+'"'+(cur?' disabled':'')+'>'+lab+'</button></div></div>';
+      h+='<div class="shopcard'+(cur?' cur':'')+(maxed?' maxed':'')+(c[4].myth?' myth':'')+'">'+ribbon+'<div class="row"><span><i class="sw" style="background:#'+('000000'+c[1].toString(16)).slice(-6)+'"></i>'+c[0]+' <small style="color:'+tr[1]+'">'+tr[0]+'</small><br><small>'+c[3]+(c[4].lim&&save.own.indexOf(i)<0?' · '+rickLeft():'')+'</small><br>'+bars+'</span><button data-i="'+i+'"'+(cur?' disabled':'')+'>'+lab+'</button></div></div>';
     });
   }else if(garTab==='cu'){
     h+='<p>Add-ons</p><div class="row" style="flex-wrap:wrap;justify-content:center">';
     [['w','Wheels'],['s','Stripe'],['sp','Spoiler'],['n','Neon']].forEach(function(u){var v=save.cu&&save.cu[u[0]];h+='<button data-u="'+u[0]+'">'+u[1]+' '+(v===undefined?'<i class="coin"></i> 30':v?'On':'Off')+'</button>';});
     h+='</div>';
+    h+=cosUi();
     h+='<p>Repaint <i class="coin"></i> 25</p><div class="row" style="flex-wrap:wrap;justify-content:center">';
     PAINT.forEach(function(c){h+='<button data-p="'+c+'" aria-label="Paint" style="background:#'+('000000'+c.toString(16)).slice(-6)+';width:30px;height:30px;padding:0"></button>';});
     var hc=holidayColor();if(hc)h+='<button data-p="'+hc[0]+'" aria-label="'+hc[1]+'" title="'+hc[1]+'" style="background:#'+('000000'+hc[0].toString(16)).slice(-6)+';width:30px;height:30px;padding:0;box-shadow:0 0 0 2px #ffd95a"></button>';
@@ -1714,6 +1766,7 @@ $('gar').addEventListener('click',function(e){
   if(b.id==='pltclr'){delete save.plate;persist();setCar();showGarage(true);return;}
   if(b.dataset.g){var U2=up(),kk=b.dataset.g,cost=upPrice(kk,U2[kk]);if(U2[kk]>=3||save.bank<cost)return;save.bank-=cost;U2[kk]++;persist();setCar();updateBank();showGarage(true);return;}
   if(b.dataset.u){var k2=b.dataset.u;save.cu=save.cu||{};if(save.cu[k2]===undefined){if(save.bank<30)return;save.bank-=30;save.cu[k2]=true;}else save.cu[k2]=!save.cu[k2];persist();setCar();updateBank();showGarage(true);return;}
+  if(b.dataset.nc!==undefined){buyNeon(+b.dataset.nc);setCar();updateBank();showGarage(true);return;}
   if(b.dataset.p){if(save.bank<25)return;save.bank-=25;save.paint=save.paint||{};save.paint[save.sel]=+b.dataset.p;persist();setCar();updateBank();showGarage(true);return;}
   var i=+b.dataset.i,c=CARS[i];
   if(save.own.indexOf(i)<0){if(save.bank<price(i)){b.textContent='Need ● '+kmb(price(i));return;}save.bank-=price(i);save.own.push(i);}
@@ -1776,13 +1829,14 @@ function spawn(){
     c.position.set(LANES[l],0,SPZ);scene.add(c);traffic.push(c);
   }
   if(zn){free.forEach(function(l){var cn=makeCone();cn.userData={hw:1.25,hl:1.4,sp:9,minD:99,id:++carSeq,done:false,bx:LANES[l]};cn.position.set(LANES[l],0,SPZ);scene.add(cn);traffic.push(cn);});}
+  var safeL=(zn?[]:free).concat([pf]);
   if(rnd()<0.6){
     var cl=pf;
     for(var q=0;q<4;q++){var co=makeCoin();co.position.set(LANES[cl],1,SPZ-q*3);scene.add(co);coinsArr.push(co);}
   }else if(free.length>0&&rnd()<0.35){var ol=makeOil();ol.position.set(LANES[free[Math.floor(rnd()*free.length)]],0.07,SPZ+3);scene.add(ol);oils.push(ol);}
   if(!race.on&&rnd()<0.08){var rp=makeRamp();rp.position.set(LANES[Math.floor(rnd()*SL)],0.3,SPZ+3);scene.add(rp);ramps.push(rp);}
-  if((!race.on||race.opt.pu)&&rnd()<0.13){var pk=makePickup(Math.floor(rnd()*(race.on?2:4))),pkl=!race.on&&rnd()<0.4?0:Math.floor(rnd()*SL);pk.position.set(LANES[pkl],1.1,SPZ-20);scene.add(pk);pickups.push(pk);}
-  if(questOn()&&Math.random()<0.14){var qa=[];qs().forEach(function(v,qi){if(v<QN[qi][1])qa.push(qi);});var qk=makeQuestItem(qa[Math.floor(Math.random()*qa.length)]);qk.position.set(LANES[Math.floor(Math.random()*SL)],1.1,SPZ-26);scene.add(qk);pickups.push(qk);}
+  if((!race.on||race.opt.pu)&&rnd()<0.13){var pk=makePickup(Math.floor(rnd()*(race.on?2:4))),pkl=!race.on&&rnd()<0.4?0:Math.floor(rnd()*SL);if(!race.on)pkl=pickLane(safeL,pkl);pk.position.set(LANES[pkl],1.1,SPZ-20);scene.add(pk);pickups.push(pk);}
+  if(questOn()&&Math.random()<0.14){var qa=[];qs().forEach(function(v,qi){if(v<QN[qi][1])qa.push(qi);});var qk=makeQuestItem(qa[Math.floor(Math.random()*qa.length)]);qk.position.set(LANES[pickLane(safeL)],1.1,SPZ-26);scene.add(qk);pickups.push(qk);}
 }
 
 function pollGamepad(){
