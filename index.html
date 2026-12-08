@@ -196,6 +196,9 @@ button:disabled{opacity:.6;cursor:default}#ov{overflow:auto;touch-action:pan-y;-
 #xev{position:absolute;left:50%;top:74px;transform:translateX(-50%);display:none;font-size:8px;padding:4px 8px;background:#2a1f05;color:#ffd95a;border:2px solid #ffd95a;pointer-events:none;z-index:2;white-space:nowrap}
 #wsh{display:none;margin:4px 0;text-align:center}
 .wsb{font-size:8px!important;padding:4px 6px!important;margin-top:6px}
+.mbo{margin:8px 0 4px;font-size:8px;line-height:1.8;text-align:left}
+.mbo>div{display:flex;justify-content:space-between;gap:8px;padding:1px 0}
+#volr{width:46%;accent-color:#ffd95a}
 </style>
 </head>
 <body>
@@ -220,7 +223,7 @@ button:disabled{opacity:.6;cursor:default}#ov{overflow:auto;touch-action:pan-y;-
       <button id="spbtn"><b>🎡</b>Spin</button><button id="howbtn"><b>❓</b>Help</button><button id="frbtn"><b>🤝</b>Friends</button><button id="rcbtn"><b>🏁</b>Race</button><button id="nwbtn"><b>📰</b>News</button><button id="setbtn"><b>⚙️</b>Settings</button>
     </div>
     <div id="menuw" style="margin-top:14px;display:none"><button id="menu">Main menu</button></div>
-    <p id="ver" style="font-size:8px;opacity:.7;margin:14px 0 0">v4.20.1</p>
+    <p id="ver" style="font-size:8px;opacity:.7;margin:14px 0 0">v4.22.0</p>
   </div><div class="box" id="gar" style="display:none"></div><div class="box" id="set" style="display:none"></div><div class="box" id="mis" style="display:none"></div><div class="box" id="how" style="display:none"></div><div class="box" id="stp" style="display:none"></div><div class="box" id="spn" style="display:none"></div><div class="box" id="lb" style="display:none"></div><div class="box" id="rcp" style="display:none"></div><div class="box" id="frp" style="display:none"></div><div class="box" id="chp" style="display:none"></div><div class="box" id="nwp" style="display:none"></div><div class="box" id="wel" style="display:none"></div></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -431,7 +434,7 @@ function glow(x,y,z,w,h,c){var m=box(player,w,h,0.05,x,y,z,c);m.material=new THR
 });
 var flames=[-0.5,0.5].map(function(x){var f=box(player,0.35,0.3,1,x,0.6,2.3,0xff8a1f);f.material=new THREE.MeshBasicMaterial({color:0xff8a1f});f.visible=false;return f;});
 
-var traffic=[],coinsArr=[],pickups=[],coinAcc=0,nitroT=0,nitroM=0,nitroUiP=-1,nitroUiV=null,magT=0,shield=0,coinCount=0,muted=!!save.mute,crashFly=0,slipT=0,oils=[],debris=[],nextBoss=500,runNM=0,rainK=0,jumpT=0,ramps=[],comboN=0,comboT=0,comboFxT=0,swReady=false,jumpChainT=99,heat=0,heatPenT=0,heatUiV=false,heatUiP=-1,draftT=0,ovStreak=0,ovStreakT=0,gpLast=0,lastM=0,fpsAcc=0,fpsN=0,spdOn=false,lastZone=0,revCount=0,rockT=0,lastEv=0,runT=0,wd=0,rec=[],lastRec=0,gh=null,pwHtml='',neonOn=false,graceT=0,smT=0,smOn=false,tilt=0,gasHold=0,brkHold=0,gasOn=false,brkOn=false,gasVis=false,carSeq=0,SPZ=-115,spdT=0,spdF=1,agT=0,agF=1,dmF=1,cmF=1,echoN=0,nmT=0,pwT=0,cmulT=0,dmulT=0,autoT=0,autoC=0,phx=0,xpMul=1,jb=0,calmT=0,slowT=0,skCd=[0,0,0],skSig='',skOn=false,skT=0,hitCar=null,hcv=0,hcy=0,czMsg=false,resuming=false,oppW=null,oppX=0,rnd=Math.random,wd=0,raceT=0,rowK=0,nextRowT=0,lastXp=0,lbMode=0,lastFree=1,bossPending=false,bossJust=false,ren=false,ww=0,holdT=0,nwMsg=false,dailyMsg='';
+var traffic=[],coinsArr=[],pickups=[],coinAcc=0,nitroT=0,nitroM=0,nitroUiP=-1,nitroUiV=null,magT=0,shield=0,coinCount=0,muted=!!save.mute,crashFly=0,slipT=0,oils=[],debris=[],nextBoss=500,runNM=0,rainK=0,jumpT=0,ramps=[],comboN=0,comboT=0,comboFxT=0,swReady=false,jumpChainT=99,heat=0,heatPenT=0,heatUiV=false,heatUiP=-1,draftT=0,gpLast=0,lastM=0,fpsAcc=0,fpsN=0,spdOn=false,lastZone=0,revCount=0,rockT=0,lastEv=0,runT=0,wd=0,rec=[],lastRec=0,gh=null,pwHtml='',neonOn=false,graceT=0,smT=0,smOn=false,tilt=0,gasHold=0,brkHold=0,gasOn=false,brkOn=false,gasVis=false,carSeq=0,SPZ=-115,spdT=0,spdF=1,agT=0,agF=1,dmF=1,cmF=1,echoN=0,nmT=0,pwT=0,cmulT=0,dmulT=0,autoT=0,autoC=0,phx=0,xpMul=1,jb=0,calmT=0,slowT=0,skCd=[0,0,0],skSig='',skOn=false,skT=0,hitCar=null,hcv=0,hcy=0,czMsg=false,resuming=false,oppW=null,oppX=0,rnd=Math.random,wd=0,raceT=0,rowK=0,nextRowT=0,lastXp=0,lbMode=0,lastFree=1,bossPending=false,bossJust=false,ren=false,ww=0,holdT=0,nwMsg=false,dailyMsg='';
 var BIOMES=[[0x7fd1e8,0xe8c27a,0.65],[0xf08a5d,0xd9a066,0.55],[0x1b2440,0x3b4a5a,0.3],[0xbfd8e8,0xf2f6fa,0.75],[0x56636f,0x8c9170,0.42],[0xa9c4d8,0x6b7078,0.62],[0x8fd1a0,0x4f8f4a,0.62],[0x8fe0f0,0xf0dca0,0.7],[0x1a0f33,0x2a2440,0.28],[0xf5d28a,0xc2a378,0.6],[0x0a0014,0xff2fd1,0.5],[0xf5dfc0,0x4a2e1a,0.6]];
 var bSeq=[0],bSeed=1,pendSeed=0;
 function biomeAt(seg){
@@ -443,18 +446,19 @@ function biomeAt(seg){
   return bSeq[seg];
 }
 var curSky=new THREE.Color(SKY),curGround=new THREE.Color(0xe8c27a),curAmb=0.65,bt=new THREE.Color(),ambient=scene.children[0];
-var AC=null,eng=null,engG=null;
+var AC=null,MG=null,eng=null,engG=null;
 function audioInit(){
   if(AC){if(AC.state==='suspended')AC.resume();return;}
   try{AC=new (window.AudioContext||window.webkitAudioContext)();
-  }catch(e){AC=null;}
+    MG=AC.createGain();MG.gain.value=volGain();MG.connect(AC.destination);
+  }catch(e){AC=null;MG=null;}
 }
 function tone(f,d,type,vol,slide){
-  if(!AC||muted)return;
+  if(!AC||muted||volPct()===0)return;
   var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;
   o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);
   g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.001,t+d);
-  o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d);
+  o.connect(g);g.connect(MG||AC.destination);o.start(t);o.stop(t+d);
 }
 
 // state
@@ -535,6 +539,12 @@ function mbRoll(r){
   if(save.alto||questDone())return coins(120);
   var q=qs(),av2=[];QN.forEach(function(n,j){if(q[j]<n[1])av2.push(j);});
   var qi=av2[Math.floor(r()*av2.length)];return {t:'quest',i:qi,txt:QN[qi][0]+' for the Alto quest'};
+}
+var mbOdds=false;
+var MBL={c1:'Coins (60 to 120)',c2:'Coins (150 to 300)',c3:'500 coins',c4:'1,000 coins',neon:'A new Neon color',rainbow:'Rainbow Neon color',quest:'An Alto quest item'};
+function mbOddsHtml(){
+  var tot=0;MBP.forEach(function(p){tot+=p[0];});
+  return '<div class="mbo">'+MBP.map(function(p){return '<div><span>'+MBL[p[1]]+'</span><span>'+(p[0]/tot*100).toFixed(1)+'%</span></div>';}).join('')+'</div><small>Chances are rounded. If you already own every Neon color, or finished the Alto quest, those prizes turn into coins instead.</small>';
 }
 function mbApply(p){
   if(p.t==='coins')save.bank+=p.n;
@@ -773,6 +783,20 @@ window.addEventListener('beforeinstallprompt',function(e){
 });
 window.addEventListener('appinstalled',function(){instEv=null;instBusy=false;instWait=false;instMsg='Installed! Look for Road Rush on your home screen or in your apps.';refreshSet();});
 /*ENDINSTALL*/
+/*VOLUME*/
+function volPct(){var v=save.vol;if(typeof v!=='number'||isNaN(v))return 100;return Math.max(0,Math.min(100,Math.round(v)));}
+function volGain(){var f=volPct()/100;return f*f;}
+function setVol(v,final){
+  v=+v;if(isNaN(v))v=100;
+  save.vol=Math.max(0,Math.min(100,Math.round(v)));
+  if(MG&&AC)MG.gain.setTargetAtTime(volGain(),AC.currentTime,0.02);
+  if(final)persist();
+}
+function volRow(){
+  var v=volPct();
+  return '<div class="row"><span>Volume <small id="volv">'+v+'%</small></span><input id="volr" type="range" min="0" max="100" step="5" value="'+v+'" aria-label="Volume"></div>';
+}
+/*ENDVOLUME*/
 var beamCD=8,beamV=null,beamKill=[],beamShown=-1,runQ=[0,0,0],qKey='',ALTO_COST=10000;
 var QN=[['Tilo',10],['Udaip Lays',10],['Ganeson orbs',5]];
 function qs(){if(!Array.isArray(save.q))save.q=[0,0,0];return save.q;}
@@ -993,7 +1017,7 @@ function reset(){
   tut.on=0;tut.cur=null;tut.ph='';if(tut.vis)tutVis(0);if(tut.cv)tutCard(0);nmSlow=0;beamCD=8;runQ=[0,0,0];cb={p:0,c:0,a:0,r:0};iceT=0;pbReset();stormT=0;stormK=-1;zones.forEach(function(z){scene.remove(z);});zones.length=0;beamKill.forEach(function(k){scene.remove(k.m);});beamKill=[];if(beamV)beamV.visible=false;
   if(typeof spec!=='undefined'&&!spec.on){Object.keys(spec.m).forEach(function(k){scene.remove(spec.m[k]);});spec.m={};if(spec.car!==-1){spec.car=-1;setCar();}}
   traffic.forEach(function(t){scene.remove(t);});traffic.length=0;
-  coinsArr.forEach(function(t){scene.remove(t);});coinsArr.length=0;pickups.forEach(function(t){scene.remove(t);});pickups.length=0;nitroT=0;nitroM=0;magT=0;shield=0;shieldM.visible=false;player.rotation.z=0;player.position.y=0;crashFly=0;slipT=0;nextBoss=500;runNM=0;jumpT=0;comboN=0;hitCar=null;spdT=0;agT=0;nmT=0;pwT=0;echoN=0;cmulT=0;dmulT=0;autoT=0;phx=0;xpMul=1;jb=0;calmT=0;slowT=0;skCd=[0,0,0];revCount=0;rockT=0;lastEv=0;graceT=0;jumpChainT=99;heat=0;heatPenT=0;draftT=0;ovStreak=0;ovStreakT=0;player.visible=true;lastFree=1;bossPending=false;bossJust=false;puffs.forEach(function(t){scene.remove(t.m);});puffs.length=0;ramps.forEach(function(t){scene.remove(t);});ramps.length=0;oils.forEach(function(t){scene.remove(t);});oils.length=0;debris.forEach(function(t){scene.remove(t.m);});debris.length=0;coinCount=0;$('coins').textContent='0';
+  coinsArr.forEach(function(t){scene.remove(t);});coinsArr.length=0;pickups.forEach(function(t){scene.remove(t);});pickups.length=0;nitroT=0;nitroM=0;magT=0;shield=0;shieldM.visible=false;player.rotation.z=0;player.position.y=0;crashFly=0;slipT=0;nextBoss=500;runNM=0;jumpT=0;comboN=0;hitCar=null;spdT=0;agT=0;nmT=0;pwT=0;echoN=0;cmulT=0;dmulT=0;autoT=0;phx=0;xpMul=1;jb=0;calmT=0;slowT=0;skCd=[0,0,0];revCount=0;rockT=0;lastEv=0;graceT=0;jumpChainT=99;heat=0;heatPenT=0;draftT=0;player.visible=true;lastFree=1;bossPending=false;bossJust=false;puffs.forEach(function(t){scene.remove(t.m);});puffs.length=0;ramps.forEach(function(t){scene.remove(t);});ramps.length=0;oils.forEach(function(t){scene.remove(t);});oils.length=0;debris.forEach(function(t){scene.remove(t.m);});debris.length=0;coinCount=0;$('coins').textContent='0';
   lane=1;px=0;speed=32;dist=0;spawnT=20;shake=0;
   bSeq=[0];if(pendSeed){bSeed=pendSeed;pendSeed=0;}else bSeed=1+Math.floor(Math.random()*9999);
   swReady=false;
@@ -1245,7 +1269,7 @@ function postDaily(m){
   var prev=save.day.top;save.day.top=m;persist();
   apiR('daily/'+dy+'/'+pid0(),'PUT',{n:save.pname,d:m}).catch(function(){save.day.top=prev;persist();});
 }
-var VER='4.20.1',EMO=['👍','😂','😮'],race={on:false,dead:false,om:{},rm:0,e:0,et:0,opt:{mode:'last',goal:1000,pu:1,tr:1,eq:0,sp:0}};
+var VER='4.22.0',EMO=['👍','😂','😮'],race={on:false,dead:false,om:{},rm:0,e:0,et:0,opt:{mode:'last',goal:1000,pu:1,tr:1,eq:0,sp:0}};
 var oppMs=[0x66ccff,0x66ff99,0xffaa55].map(function(c){var m=makeBase(c);m.traverse(function(o){if(o.material){o.material=o.material.clone();o.material.transparent=true;o.material.opacity=0.45;}});m.visible=false;scene.add(m);return m;});
 function mkRng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function rowPos(k){
@@ -1609,7 +1633,9 @@ $('chp').addEventListener('click',function(e){
   if(b.dataset.q!==undefined)sendChat(QP[+b.dataset.q]);
 });
 $('chp').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='chi'){e.preventDefault();sendChat($('chi').value);}});
-var NEWSV='4.20.1',NEWS=[
+var NEWSV='4.22.0',NEWS=[
+{v:'4.22.0',t:['New Volume slider in Settings, under Sound. Turn the game down without muting it. Let go of the slider to hear a sample.']},
+{v:'4.21.0',t:['The overtake streak is gone, including its line in Help. New: tap See prize chances on the Mystery boxes card in Missions to see exactly what a box can give and how likely each prize is.']},
 {v:'4.20.1',t:['The Install app button is more reliable: tap it and your browser asks to install the game. If the browser has not offered the install yet, the button waits a moment for it and tells you what is missing.']},
 {v:'4.20.0',t:['New Install app button in Settings: install Road Rush as an app on your home screen. If your browser does not offer a one-tap install, it shows how. Also fixed: your Neon color choice is now saved separately from your username, so nobody gets a free Pink Neon.']},
 {v:'4.19.0',t:['Ice patches: in snowy stretches, the slippery patches are now icy blue and make your steering slide for a moment. Personal best marker: a gold line with your best distance appears on the road as you get close, and you get a New best! message when you pass it.']},
@@ -1948,7 +1974,7 @@ function bonus(n){coinCount+=n;save.bank+=n;cb.a+=n;persist();updateBank();$('co
 function showHow(on){
   $('how').style.display=on?'block':'none';document.querySelector('#ov .box').style.display=on?'none':'block';
   if(!on)return;save.seen=1;persist();
-  $('how').innerHTML='<h1>How to play</h1><p>Tap the left or right side to change lanes, or swipe if you chose it in Settings.</p><p>On a computer use the arrow keys or A and D, P to pause, and Enter to start. A connected gamepad works too — D-pad or left stick to change lanes.</p><p>Collect coins. Orange = nitro, blue = shield, purple = magnet, yellow = 2x coins for a while.</p><p>Nitro pickups fill your nitro meter in the bottom right. It stays full until you tap it (or press N) to fire off a boost — the fuller the meter, the longer the boost lasts.</p><p>Squeeze past traffic for close calls and a combo. Drive onto ramps to jump over cars. Avoid oil.</p><p>Reach a x5 combo and you earn a free Second Wind — your next crash that run gets a brief save instead of ending it.</p><p>Tuck in right behind a car in your lane for a moment to draft and pick up a bit of speed. Holding top speed too long heats your engine — ease off before it forces a brief slowdown.</p><p>Pass cars back to back without a long gap for an overtake streak bonus. The far left lane always has more traffic — and better pickups, if you dare.</p>'+(state!=='paused'?'<button id="htut">Replay tutorial</button> ':'')+'<button id="hback">Back</button>';
+  $('how').innerHTML='<h1>How to play</h1><p>Tap the left or right side to change lanes, or swipe if you chose it in Settings.</p><p>On a computer use the arrow keys or A and D, P to pause, and Enter to start. A connected gamepad works too — D-pad or left stick to change lanes.</p><p>Collect coins. Orange = nitro, blue = shield, purple = magnet, yellow = 2x coins for a while.</p><p>Nitro pickups fill your nitro meter in the bottom right. It stays full until you tap it (or press N) to fire off a boost — the fuller the meter, the longer the boost lasts.</p><p>Squeeze past traffic for close calls and a combo. Drive onto ramps to jump over cars. Avoid oil.</p><p>Reach a x5 combo and you earn a free Second Wind — your next crash that run gets a brief save instead of ending it.</p><p>Tuck in right behind a car in your lane for a moment to draft and pick up a bit of speed. Holding top speed too long heats your engine — ease off before it forces a brief slowdown.</p><p>The far left lane always has more traffic — and better pickups, if you dare.</p>'+(state!=='paused'?'<button id="htut">Replay tutorial</button> ':'')+'<button id="hback">Back</button>';
 }
 $('howbtn').addEventListener('click',function(){showHow(true);});
 $('how').addEventListener('click',function(e){if(e.target.id==='hback')showHow(false);if(e.target.id==='htut'){tutNext=true;showHow(false);$('go').click();}});
@@ -1967,7 +1993,7 @@ function madd(i,n){mload();var m=save.m;if(m.d[i])return;m.p[i]+=n;if(m.p[i]>=MT
 function showMis(on){
   $('mis').style.display=on?'block':'none';document.querySelector('#ov .box').style.display=on?'none':'block';
   if(!on)return;mload();var h='<h1>Missions</h1><p>New ones every day</p>';var wv=wk();
-  h+='<div class="shopcard'+(save.mb>0?' cur':'')+'"><b class="ribbon '+(save.mb>0?'price':'owned')+'">'+(save.mb||0)+'</b><div class="row"><span>Mystery boxes<br><small>Earn one for every new badge and every 7th day of your daily streak.</small></span></div>'+(save.mb>0?'<button id="mbopen">Open a box</button>':'')+'</div>';
+  h+='<div class="shopcard'+(save.mb>0?' cur':'')+'"><b class="ribbon '+(save.mb>0?'price':'owned')+'">'+(save.mb||0)+'</b><div class="row"><span>Mystery boxes<br><small>Earn one for every new badge and every 7th day of your daily streak.</small></span></div>'+(save.mb>0?'<button id="mbopen">Open a box</button>':'')+'<button id="mbodds" class="wsb">'+(mbOdds?'Hide prize chances':'See prize chances')+'</button>'+(mbOdds?mbOddsHtml():'')+'</div>';
   h+='<div class="shopcard'+(save.wk.d?' cur':'')+'">'+(save.wk.d?'<b class="ribbon owned">DONE</b>':'')+'<div class="row"><span>Weekly: '+wv[0]+'<br><small><i class="coin"></i> 150 · '+(save.wk.d?'Done':'This week')+'</small></span></div></div>';
   MT.forEach(function(m,i){h+='<div class="shopcard'+(save.m.d[i]?' cur':'')+'">'+(save.m.d[i]?'<b class="ribbon owned">DONE</b>':'<b class="ribbon price">'+Math.floor(save.m.p[i])+' / '+m[1]+'</b>')+'<div class="row"><span>'+m[0]+'<br><small><i class="coin"></i> '+m[2]+'</small></span></div></div>';});
   h+='<p>Badges '+ACH.filter(function(a,i){return save.ach&&save.ach[i];}).length+' / '+ACH.length+'</p>';ACH.forEach(function(a,i){var got=save.ach&&save.ach[i];h+='<div class="shopcard'+(got?' cur':'')+'">'+(got?'<b class="ribbon owned">✓</b>':'')+'<div class="row"><span>'+a[0]+'<br><small>'+a[1]+'</small></span></div></div>';});
@@ -1984,6 +2010,7 @@ function showSet(on){
     h+='<p class="sechd">'+sec[0]+'</p>';
     sec[1].forEach(function(key){var r=SETI.filter(function(x){return x[0]===key;})[0];if(!r)return;
       h+='<div class="row"><span><button class="q" data-q="'+r[0]+'" aria-label="What is '+r[1]+'?">?</button> '+r[1]+'</span>'+(['On','Off'].indexOf(setVal(r[0]))>=0?'<button class="tg'+(setVal(r[0])==='On'?' on':'')+'" data-k="'+r[0]+'" role="switch" aria-checked="'+(setVal(r[0])==='On')+'"><i></i></button>':'<button data-k="'+r[0]+'">'+setVal(r[0])+'</button>')+'</div><p class="tip" id="tip-'+r[0]+'" style="display:none">'+r[2]+'</p>';
+      if(key==='snd')h+=volRow();
     });
   });
   h+=instRow();
@@ -1996,7 +2023,9 @@ function showSet(on){
 }
 $('setbtn').addEventListener('click',function(){showSet(true);});
 $('misbtn').addEventListener('click',function(){showMis(true);});
-$('mis').addEventListener('click',function(e){if(e.target.id==='mback')showMis(false);if(e.target.id==='mbopen')mbModal();});
+$('mis').addEventListener('click',function(e){if(e.target.id==='mback')showMis(false);if(e.target.id==='mbopen')mbModal();if(e.target.id==='mbodds'){mbOdds=!mbOdds;showMis(true);}});
+$('set').addEventListener('input',function(e){if(e.target&&e.target.id==='volr'){setVol(e.target.value,false);var vl=$('volv');if(vl)vl.textContent=volPct()+'%';}});
+$('set').addEventListener('change',function(e){if(e.target&&e.target.id==='volr'){setVol(e.target.value,true);audioInit();tone(660,0.12,'triangle',0.15,880);}});
 $('set').addEventListener('click',function(e){
   var b=e.target.closest('button');if(!b)return;
   if(b.id==='sback'){showSet(false);return;}
@@ -2212,7 +2241,7 @@ function frame(t){
     spawnT-=(v-9)*dt;
     if(spawnT<=0){spawn();spawnT=((36-diff()*10)+Math.max(0,(speed-50)*0.45)+Math.random()*(12-diff()*4))*(ev===1?0.75:1)+(bossJust?55:0);bossJust=false;}}
     $('score').textContent=kmb(dist)+' m';
-    nitroT=Math.max(0,nitroT-dt);magT=Math.max(0,magT-dt);slipT=Math.max(0,slipT-dt);graceT=Math.max(0,graceT-dt);slowT=Math.max(0,slowT-dt);cmulT=Math.max(0,cmulT-dt);dmulT=Math.max(0,dmulT-dt);spdT=Math.max(0,spdT-dt);agT=Math.max(0,agT-dt);nmT=Math.max(0,nmT-dt);pwT=Math.max(0,pwT-dt);if(heatPenT>0){heatPenT=Math.max(0,heatPenT-dt);if(heatPenT<=0)heat=40;}ovStreakT+=dt;if(ovStreakT>2.5)ovStreak=0;for(var ski=0;ski<3;ski++)if(skCd[ski]>0)skCd[ski]=Math.max(0,skCd[ski]-dt);
+    nitroT=Math.max(0,nitroT-dt);magT=Math.max(0,magT-dt);slipT=Math.max(0,slipT-dt);graceT=Math.max(0,graceT-dt);slowT=Math.max(0,slowT-dt);cmulT=Math.max(0,cmulT-dt);dmulT=Math.max(0,dmulT-dt);spdT=Math.max(0,spdT-dt);agT=Math.max(0,agT-dt);nmT=Math.max(0,nmT-dt);pwT=Math.max(0,pwT-dt);if(heatPenT>0){heatPenT=Math.max(0,heatPenT-dt);if(heatPenT<=0)heat=40;}for(var ski=0;ski<3;ski++)if(skCd[ski]>0)skCd[ski]=Math.max(0,skCd[ski]-dt);
     comboT-=dt;if(comboT<=0)comboN=0;
     if(mult()>1){comboFxT-=dt;if(comboFxT<=0){puff(1,mult()>=5?0xff8a1f:mult()>=4?0xffd95a:mult()>=3?0xf2c200:0xffe9a8);comboFxT=0.4/mult();}}
     rockT-=dt;if(ev===3&&rockT<=0){rockT=1.1;var occ=[0,0,0];traffic.forEach(function(q){if(Math.abs(q.position.z+60)<16)occ[Math.max(0,Math.min(3,Math.round(q.position.x/2.4)+1))]=1;});oils.forEach(function(q){if(Math.abs(q.position.z+60)<30)occ[Math.max(0,Math.min(3,Math.round(q.position.x/2.4)+1))]=1;});
@@ -2250,7 +2279,6 @@ function frame(t){
       var dxs=Math.abs(c.position.x-px);
       if(Math.abs(c.position.z)<u.hl)u.minD=Math.min(u.minD,dxs);
       else if(c.position.z>=u.hl&&!u.done){u.done=true;if(u.minD>=hwe&&u.minD<Math.min(hwe+(pwT>0?1.0:0.4),2.15))nearMiss();
-        ovStreak=ovStreakT<2.5?ovStreak+1:1;ovStreakT=0;
       }
     }
     if(state==='play'&&jumpT<=0&&(!u.fall||c.position.y<1.5)&&Math.abs(c.position.z)<u.hl&&Math.abs(c.position.x-px)<hwe){
