@@ -223,7 +223,7 @@ button:disabled{opacity:.6;cursor:default}#ov{overflow:auto;touch-action:pan-y;-
       <button id="spbtn"><b>🎡</b>Spin</button><button id="howbtn"><b>❓</b>Help</button><button id="frbtn"><b>🤝</b>Friends</button><button id="rcbtn"><b>🏁</b>Race</button><button id="nwbtn"><b>📰</b>News</button><button id="setbtn"><b>⚙️</b>Settings</button>
     </div>
     <div id="menuw" style="margin-top:14px;display:none"><button id="menu">Main menu</button></div>
-    <p id="ver" style="font-size:8px;opacity:.7;margin:14px 0 0">v4.22.0</p>
+    <p id="ver" style="font-size:8px;opacity:.7;margin:14px 0 0">v4.23.0</p>
   </div><div class="box" id="gar" style="display:none"></div><div class="box" id="set" style="display:none"></div><div class="box" id="mis" style="display:none"></div><div class="box" id="how" style="display:none"></div><div class="box" id="stp" style="display:none"></div><div class="box" id="spn" style="display:none"></div><div class="box" id="lb" style="display:none"></div><div class="box" id="rcp" style="display:none"></div><div class="box" id="frp" style="display:none"></div><div class="box" id="chp" style="display:none"></div><div class="box" id="nwp" style="display:none"></div><div class="box" id="wel" style="display:none"></div></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -783,6 +783,57 @@ window.addEventListener('beforeinstallprompt',function(e){
 });
 window.addEventListener('appinstalled',function(){instEv=null;instBusy=false;instWait=false;instMsg='Installed! Look for Road Rush on your home screen or in your apps.';refreshSet();});
 /*ENDINSTALL*/
+/*UPDATE*/
+var updSt='idle',updMsg='',updNew='';
+function verParts(v){return String(v).split('.').map(function(x){return parseInt(x,10)||0;});}
+function verCmp(a,b){var x=verParts(a),y=verParts(b),n=Math.max(x.length,y.length),i,d;for(i=0;i<n;i++){d=(x[i]||0)-(y[i]||0);if(d)return d>0?1:-1;}return 0;}
+function updPageUrl(){return location.href.split('#')[0].split('?')[0];}
+function updBusyRun(){return state==='play'||state==='paused'||race.on;}
+function updRow(){
+  var t,b,dis=false;
+  if(updSt==='checking'){t='Checking...';b='Checking...';dis=true;}
+  else if(updSt==='ready'){t='New version '+updNew+' is ready (you have '+VER+').';b='Update now';}
+  else if(updSt==='updating'){t='Updating... the game will restart.';b='Updating...';dis=true;}
+  else{t=updMsg||('Version '+VER+'. Tap to check for a newer one.');b='Check for updates';}
+  return '<div class="row"><span>Update app<br><small id="updts">'+t+'</small></span><button id="updbtn"'+(dis?' disabled':'')+'>'+b+'</button></div>';
+}
+function updCheck(){
+  if(updBusyRun()){updSt='idle';updMsg='Finish your run first, then check for updates.';refreshSet();return Promise.resolve();}
+  updSt='checking';updMsg='';refreshSet();
+  return fetch(updPageUrl()+'?u='+Date.now(),{cache:'no-store'}).then(function(r){
+    if(!r.ok)throw new Error('http');
+    return r.text();
+  }).then(function(txt){
+    var m=/var VER='([0-9.]+)'/.exec(txt);
+    if(!m)throw new Error('parse');
+    if(verCmp(m[1],VER)>0){updSt='ready';updNew=m[1];updMsg='';}
+    else{updSt='idle';updMsg='You have the latest version ('+VER+').';}
+    refreshSet();
+  }).catch(function(){updSt='idle';updMsg='Could not check for updates. Check your connection and try again.';refreshSet();});
+}
+function updApply(){
+  if(updSt!=='ready')return Promise.resolve();
+  if(updBusyRun()){updSt='idle';updMsg='Finish your run first, then update.';refreshSet();return Promise.resolve();}
+  updSt='updating';refreshSet();
+  try{persist();}catch(e){}
+  try{localStorage.setItem('pixhwy-upd',updNew);}catch(e){}
+  var jobs=[];
+  try{if(window.caches&&caches.keys)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));}catch(e){}
+  try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister();}));}));}catch(e){}
+  var go=function(){location.reload();};
+  return Promise.all(jobs.map(function(j){return j.catch(function(){});})).then(function(){
+    return fetch(updPageUrl(),{cache:'reload'}).catch(function(){});
+  }).then(go,go);
+}
+function updAfter(){
+  var m=null;
+  try{m=localStorage.getItem('pixhwy-upd');localStorage.removeItem('pixhwy-upd');}catch(e){}
+  if(!m)return;
+  if(verCmp(VER,m)>=0)popup('Updated to version '+VER+'!');
+  else popup('Update not finished. Close and reopen the app, then try again.');
+}
+setTimeout(updAfter,1500);
+/*ENDUPDATE*/
 /*VOLUME*/
 function volPct(){var v=save.vol;if(typeof v!=='number'||isNaN(v))return 100;return Math.max(0,Math.min(100,Math.round(v)));}
 function volGain(){var f=volPct()/100;return f*f;}
@@ -1269,7 +1320,7 @@ function postDaily(m){
   var prev=save.day.top;save.day.top=m;persist();
   apiR('daily/'+dy+'/'+pid0(),'PUT',{n:save.pname,d:m}).catch(function(){save.day.top=prev;persist();});
 }
-var VER='4.22.0',EMO=['👍','😂','😮'],race={on:false,dead:false,om:{},rm:0,e:0,et:0,opt:{mode:'last',goal:1000,pu:1,tr:1,eq:0,sp:0}};
+var VER='4.23.0',EMO=['👍','😂','😮'],race={on:false,dead:false,om:{},rm:0,e:0,et:0,opt:{mode:'last',goal:1000,pu:1,tr:1,eq:0,sp:0}};
 var oppMs=[0x66ccff,0x66ff99,0xffaa55].map(function(c){var m=makeBase(c);m.traverse(function(o){if(o.material){o.material=o.material.clone();o.material.transparent=true;o.material.opacity=0.45;}});m.visible=false;scene.add(m);return m;});
 function mkRng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function rowPos(k){
@@ -1633,7 +1684,8 @@ $('chp').addEventListener('click',function(e){
   if(b.dataset.q!==undefined)sendChat(QP[+b.dataset.q]);
 });
 $('chp').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='chi'){e.preventDefault();sendChat($('chi').value);}});
-var NEWSV='4.22.0',NEWS=[
+var NEWSV='4.23.0',NEWS=[
+{v:'4.23.0',t:['New Update app button in Settings, under Install app. Tap Check for updates, and if there is a newer version, tap Update now. The game restarts with the latest files and your progress stays safe.']},
 {v:'4.22.0',t:['New Volume slider in Settings, under Sound. Turn the game down without muting it. Let go of the slider to hear a sample.']},
 {v:'4.21.0',t:['The overtake streak is gone, including its line in Help. New: tap See prize chances on the Mystery boxes card in Missions to see exactly what a box can give and how likely each prize is.']},
 {v:'4.20.1',t:['The Install app button is more reliable: tap it and your browser asks to install the game. If the browser has not offered the install yet, the button waits a moment for it and tells you what is missing.']},
@@ -2014,6 +2066,7 @@ function showSet(on){
     });
   });
   h+=instRow();
+  h+=updRow();
   h+='<p class="sechd">Account</p>';
   h+='<div class="row"><span>☁ Cloud backup<br><small id="cbs">'+cloudTxt()+'</small></span><button id="cbtn">'+(save.gl?'Back up now':'Sign in')+'</button></div><div id="gslot" style="display:none;margin:0 0 12px"></div>';
   if(save.gl)h+='<div class="row"><span>Stop cloud backup on this device</span><button id="cout">Sign out</button></div>';
@@ -2030,6 +2083,7 @@ $('set').addEventListener('click',function(e){
   var b=e.target.closest('button');if(!b)return;
   if(b.id==='sback'){showSet(false);return;}
   if(b.id==='instbtn'){installApp();return;}
+  if(b.id==='updbtn'){if(updSt==='ready')updApply();else if(updSt==='idle')updCheck();return;}
   if(b.id==='cbtn'){cloudBtn();return;}
   if(b.id==='cout'){if(confirm('Stop backing up this device? Your cloud backup stays saved, and you can sign in again any time.')){save.gl=0;persist();showSet(true);}return;}
   if(b.id==='seedgo'){var sv=parseInt(($('seedin').value||'').trim(),10);if(!sv||sv<1||sv>10000){alert('Enter the numeric road code your friend shared, like 4821.');return;}pendSeed=sv;popup('Road code set for your next run!');return;}
